@@ -11,7 +11,8 @@ Open `index.html` in a browser. No installation or build is required. For an HTT
 - Update text, links, and project order in `index.html`. The homepage project cards link to the matching project entries below.
 - Update colors and layout in `assets/css/styles.css`. The first block defines the main colors.
 - Replace the photo at `assets/images/headshot.png`. If the new image has different dimensions, update the image dimensions in `index.html`.
-- Replace `assets/resume/shivam-rathaur-resume.pdf` when your updated résumé is ready. Use a public copy with your mobile number removed. The current PDF is based on the older CV and retains its original career and education entries.
+- Replace `assets/resume/shivam-rathaur-resume.pdf` when your résumé changes. Use a copy prepared for public sharing.
+- Keep public project documents and certificates in `assets/documents/` and link them from the relevant section in `index.html`.
 - The mobile menu is handled by `assets/js/main.js`.
 
 ## Publish
