@@ -292,3 +292,95 @@ html.motion-paused { scroll-behavior: auto; }
 @media (forced-colors: active) {
   .hero h1 em { color: CanvasText; background: none; -webkit-text-fill-color: currentColor; }
 }
+
+/* Graamya: a signal runs from the order to the confirmation. */
+.order-preview {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .65rem;
+  color: var(--warm);
+}
+.order-bag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 1.65rem;
+  margin-top: .35rem;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  background: #262f4c;
+  color: var(--warm);
+  font: 700 .85rem/1 var(--sans);
+}
+.order-bag::before {
+  position: absolute;
+  bottom: 100%;
+  width: .85rem;
+  height: .45rem;
+  border: 1px solid currentColor;
+  border-bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+  content: "";
+}
+.order-route {
+  position: relative;
+  height: 1px;
+  background: repeating-linear-gradient(to right, #8186ab 0 6px, transparent 6px 10px);
+}
+.order-route i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: .36rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 .6rem var(--accent);
+  translate: 0 -50%;
+  opacity: 0;
+}
+.order-spark {
+  color: var(--accent);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.highlight-social .highlight-stat {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.highlight-social .highlight-stat::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, #b6a6ff42 50%, transparent 75%);
+  content: "";
+  opacity: 0;
+}
+
+@keyframes graamya-order-signal {
+  0%, 78%, 100% { opacity: 0; }
+  10%, 62% { opacity: 1; }
+  68%, 100% { left: calc(100% - .36rem); }
+}
+@keyframes graamya-order-confirmed {
+  64%, 100% { scale: 1; rotate: 0deg; }
+  77% { scale: 1.35; rotate: 18deg; }
+}
+@keyframes graamya-highlight {
+  from { opacity: 0; transform: translateX(-80%); }
+  38%, 58% { opacity: 1; }
+  to { opacity: 0; transform: translateX(80%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-enabled #graamya:is(.enter-viewport, :hover, :focus-within) .order-route i {
+    animation: graamya-order-signal 1.75s ease-in-out 2;
+  }
+  .motion-enabled #graamya:is(.enter-viewport, :hover, :focus-within) .order-spark {
+    animation: graamya-order-confirmed 1.75s ease-in-out 2;
+  }
+  .motion-enabled .highlight-social:is(.enter-viewport, :hover, :focus-visible) .highlight-stat::after {
+    animation: graamya-highlight 1.5s ease-out .2s 1 both;
+  }
+}
